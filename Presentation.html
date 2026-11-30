@@ -1026,7 +1026,7 @@ window.addEventListener('scroll',()=>{const nav=document.getElementById('nav');n
 (function initMap(){
   if(typeof L==='undefined')return;
   const map = window._leafletMap = L.map('senegal-map',{center:[14.2,-14.8],zoom:6,zoomControl:true,scrollWheelZoom:true});
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'© CartoDB',subdomains:'abcd',maxZoom:18}).addTo(map);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'© Esri',maxZoom:16}).addTo(map);
   map.setView([14.2,-14.8],6);
 
   const zones=[

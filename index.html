@@ -352,6 +352,16 @@ svg { display: block; flex-shrink: 0; }
 /* ============================================================
    BOTTOM NAVIGATION
    ============================================================ */
+#app-credit {
+  flex-shrink: 0;
+  padding: 3px 12px;
+  text-align: center;
+  font-family: var(--font-mono); font-size: 0.5rem;
+  letter-spacing: 0.04em; color: var(--text-muted);
+  background: rgba(6,9,16,0.96);
+  border-top: 1px solid var(--border);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 #bottom-nav {
   position: relative;
   flex-shrink: 0;
@@ -4925,6 +4935,8 @@ textarea.input-field { resize: vertical; min-height: 80px; }
 
     </div><!-- /agents-slider -->
   </div><!-- /agents-wrap -->
+
+  <div id="app-credit">Conçu et développé par Cheikh Anta Diop – Racines Communication</div>
 
   <!-- BOTTOM NAVIGATION -->
   <nav id="bottom-nav">

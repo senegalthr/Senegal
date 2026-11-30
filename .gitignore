@@ -13,3 +13,6 @@ Thumbs.db
 
 # Fichiers temporaires Word/Office
 ~$*
+
+# Dossier THR (documents institutionnels, budgets) — ne jamais publier (repo public)
+THR/

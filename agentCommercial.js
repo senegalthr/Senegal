@@ -40,7 +40,6 @@ const A9_VIVIER = [
   { nom:'Fondation BNP Paribas', type:'prive', montant:5000000, contreparties:'RSE + 15 ex.' },
   { nom:'Fondation Total Sénégal', type:'prive', montant:4000000, contreparties:'RSE + 15 ex.' },
   { nom:'Institut Français de Dakar', type:'mtac', montant:3000000, contreparties:'Vernissage IFD + 10 ex. + diffusion réseau France' },
-  { nom:'UNESCO Bureau Dakar', type:'mtac', montant:4000000, contreparties:'Label UNESCO + 15 ex. + distribution internationale' },
   { nom:'Union Européenne — Délégation Dakar', type:'mtac', montant:6000000, contreparties:'Label UE + 20 ex. + réseau diplomatique' },
   { nom:'Agence Française de Développement', type:'mtac', montant:5000000, contreparties:'Partenariat AFD + 15 ex. + diffusion réseau Afrique' },
   // DIASPORA

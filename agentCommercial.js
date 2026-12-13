@@ -32,8 +32,8 @@ const A9_VIVIER = [
   { nom:'Air Sénégal', type:'prive', montant:4000000, contreparties:'Distribution bord + 20 ex. + mention' },
   { nom:'Transafrica Express', type:'prive', montant:1500000, contreparties:'Demi-page + 5 ex.' },
   { nom:'SAPCO Sénégal', type:'prive', montant:3000000, contreparties:'Distribution sites touristiques + 15 ex.' },
-  // INSTITUTIONNEL / MTAC
-  { nom:'MTAC — Ministère Tourisme & Culture', type:'mtac', montant:15000000, contreparties:'Dépôt légal + 50 ex. + exposition institutions nationales' },
+  // SUBVENTION ET APPUIS INSTITUTIONNELS
+  { nom:'Subvention institutionnelle — Tourisme & Culture', type:'mtac', montant:15000000, contreparties:'Dépôt légal + 50 ex. + exposition institutions nationales' },
   { nom:'Ministère Affaires Étrangères', type:'mtac', montant:8000000, contreparties:'Distribution ambassades + 30 ex. + visa facilité' },
   { nom:'FESMAN — Festival Mondial Arts', type:'mtac', montant:5000000, contreparties:'Partenariat festival + 20 ex. + scène de lancement' },
   { nom:'Fondation Sonatel', type:'prive', montant:6000000, contreparties:'RSE + 20 ex. + digital' },
@@ -158,7 +158,7 @@ function a9RenderSourcingResults(data, resultsEl, statusEl) {
       <div class="sponsor-card" style="margin-bottom:10px;padding:14px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
           <span style="font-weight:700;color:var(--gold);font-size:0.85rem">${esc(s.nom)}</span>
-          <span style="font-size:0.6rem;background:var(--bg-deep);padding:2px 6px;border-radius:4px;color:var(--text-muted)">${s.type === 'mtac' ? '🏛 MTAC' : s.type === 'particulier' ? '👤 Particulier' : '🏢 Privé'}</span>
+          <span style="font-size:0.6rem;background:var(--bg-deep);padding:2px 6px;border-radius:4px;color:var(--text-muted)">${s.type === 'mtac' ? '🏛 Institutionnel' : s.type === 'particulier' ? '👤 Particulier' : '🏢 Privé'}</span>
         </div>
         <div style="font-size:1.1rem;font-weight:800;color:var(--emerald);margin-bottom:4px">${Number(s.montant).toLocaleString('fr-FR')} FCFA</div>
         <div style="font-size:0.7rem;color:var(--text-muted)">${esc(s.contreparties)}</div>

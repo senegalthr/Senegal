@@ -151,7 +151,7 @@ Trois indicateurs en haut :
 - **À encaisser** : les tranches que tu attends (promises, pas encore versées).
 
 **Ajouter un encaissement** (à chaque confirmation ou versement) :
-1. Clique une **puce source** (Sponsoring, MCAT, Mécènes, International, B2B…) pour pré-remplir le nom — ou tape ta propre source.
+1. Clique une **puce source** (Sponsoring, Subvention institutionnelle, Mécènes, International, B2B…) pour pré-remplir le nom — ou tape ta propre source.
 2. Saisis le **Montant** et sa **devise** (FCFA, **€** converti à la parité fixe, **$** converti au taux que tu confirmes), choisis le **mois**, puis **✓ Reçu** (compte dans le Disponible) ou **⏳ Attendu** (promis mais pas encore versé).
 3. **➕ Ajouter l'encaissement**. Le ✕ supprime une ligne.
 
@@ -326,7 +326,7 @@ Trouve et suit les financements.
 **🤖 IA Sourcing :** **⚡ Lancer le Radar** → analyse le portefeuille et suggère des pistes.
 
 **Générateur Dossier d'Impact *(IA, avec repli)* :**
-1. Choisir le **Destinataire** (MTAC, entreprise, diaspora, ONG, ambassade).
+1. Choisir le **Destinataire** (subvention institutionnelle, entreprise, diaspora, ONG, ambassade).
 2. Saisir le **Montant sollicité** et l'**Argument principal**.
 3. **📄 Générer Dossier d'Impact** → dossier complet sur mesure.
 4. **📤 Exporter .txt** pour l'envoyer.
@@ -491,7 +491,7 @@ Surveille en continu — **tout est calculé en direct sur les vraies données d
 - **Registre des Risques dynamique** : un risque n'apparaît **que s'il est réel** — trésorerie (découvert, seuil critique, seuil terrain 15 M), budget par catégorie dépassé ou presque épuisé, dérive planning, autorisations à relancer (A10), stocks faibles (A12), devis en dépassement (A15). Si tout va bien : « ✅ Aucun risque actif ».
 - **💡 Recommandations d'Optimisation** : en cas de retard → **⚡ Appliquer Recalibration** (mobilise des jours de repos, regroupe des sites).
 - **🚨 Plan B Critique** : si retard grave → **🚨 Activer Plan B** (fusion de sites, surcoût injecté au budget).
-- **🎲 Simulation « Et si ? »** : simuler un **retard terrain** (X jours) et/ou un **retard de la subvention MCAT** → impact chiffré (jours absorbés par les repos, surcoût ~804 k/jour, disponible après impact, plans B du bilan).
+- **🎲 Simulation « Et si ? »** : simuler un **retard terrain** (X jours) et/ou un **retard de la subvention institutionnelle** → impact chiffré (jours absorbés par les repos, surcoût ~804 k/jour, disponible après impact, plans B du bilan).
 - **Contrôle Watcher Financier** : surveille les transactions (**⚙️ Forcer Cycle** pour relancer).
 - **Log Risk Manager** : historique des analyses.
 

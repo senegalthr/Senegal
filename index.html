@@ -3829,12 +3829,12 @@ textarea.input-field { resize: vertical; min-height: 80px; }
 
         <!-- A9: Tableau de bord Sponsoring -->
         <div class="card">
-          <div class="card-title">Fonds MTAC & Mécénat Privé</div>
+          <div class="card-title">Subvention institutionnelle & Mécénat Privé</div>
           <div class="a9-fund-grid">
             <div class="a9-fund-box a9-fund-mtac">
-              <div class="a9-fund-label">Fonds MTAC</div>
+              <div class="a9-fund-label">Subvention</div>
               <div class="a9-fund-val" id="a9-mtac-val">0 FCFA</div>
-              <div class="a9-fund-sub">Institutionnel</div>
+              <div class="a9-fund-sub">Institutionnelle</div>
               <div class="a9-fund-bar"><div class="a9-fund-fill a9-fill-mtac" id="a9-mtac-bar" style="width:0%"></div></div>
             </div>
             <div class="a9-fund-box a9-fund-privé">
@@ -3875,7 +3875,7 @@ textarea.input-field { resize: vertical; min-height: 80px; }
           <div class="input-group">
             <label class="input-label">Type</label>
             <select class="input-field" id="a9-sp-type">
-              <option value="mtac">🏛️ Fonds MTAC (Institutionnel)</option>
+              <option value="mtac">🏛️ Subvention institutionnelle</option>
               <option value="prive">🤝 Mécénat Privé (Entreprise)</option>
               <option value="particulier">👤 Particulier / Diaspora</option>
               <option value="inkind">📦 Apport en nature</option>
@@ -3912,7 +3912,7 @@ textarea.input-field { resize: vertical; min-height: 80px; }
           <div class="input-group">
             <label class="input-label">Destinataire</label>
             <select class="input-field" id="a9-dossier-target">
-              <option value="mtac">🏛️ Fonds Institutionnel MTAC</option>
+              <option value="mtac">🏛️ Subvention institutionnelle</option>
               <option value="entreprise">🏢 Entreprise (RSE / Mécénat)</option>
               <option value="diaspora">🌍 Diaspora Sénégalaise</option>
               <option value="ong">🤝 ONG / Fondation</option>
@@ -4802,7 +4802,7 @@ textarea.input-field { resize: vertical; min-height: 80px; }
               <input type="number" class="input-field" id="a17-sim-jours" value="5" min="0" max="30" autocomplete="off">
             </div>
             <label style="display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:0.55rem;color:var(--text-secondary);padding-bottom:10px;cursor:pointer">
-              <input type="checkbox" id="a17-sim-mcat"> Subvention MCAT (35 M) en retard
+              <input type="checkbox" id="a17-sim-mcat"> Subvention institutionnelle (35 M) en retard
             </label>
           </div>
           <button class="btn btn-primary btn-full" style="margin-top:8px" onclick="a17Simulate()">🎲 Simuler l'impact</button>
@@ -7697,7 +7697,7 @@ const TREASURY_ENCAISSEMENTS_SEED = [
   { id:'enc-m7',  mois:7,  montant:9000000,  source:'International T2 (9M)' },
   { id:'enc-m8',  mois:8,  montant:3000000,  source:'Précommandes B2B (solde)' },
   { id:'enc-m9',  mois:9,  montant:7000000,  source:'Sponsoring (solde 7M)' },
-  { id:'enc-m11', mois:11, montant:35000000, source:'Subvention MCAT (35M)' },
+  { id:'enc-m11', mois:11, montant:35000000, source:'Subvention institutionnelle (35M)' },
 ];
 /* Décaissements prévus par mois (séquencement bilan, 100M au total). */
 const TREASURY_DECAISSEMENTS_SEED = [
@@ -8520,7 +8520,7 @@ function renderTreasury() {
   // Puces raccourci : pré-remplissent le libellé de source (sans montant)
   const chipEl = document.getElementById('treasury-chips');
   if (chipEl && !chipEl.dataset.filled) {
-    const sources = ['Apports propres', 'Sponsoring', 'Souscriptions mécènes', 'Financement international', 'Précommandes B2B', 'Subvention MCAT'];
+    const sources = ['Apports propres', 'Sponsoring', 'Souscriptions mécènes', 'Financement international', 'Précommandes B2B', 'Subvention institutionnelle'];
     chipEl.innerHTML = sources.map(s => `<button type="button" onclick="treasuryFillSource('${s}')" style="cursor:pointer;font-family:var(--font-mono);font-size:0.52rem;padding:5px 10px;border-radius:16px;border:1px solid var(--border);background:var(--bg-card-2);color:var(--text-muted)">${s}</button>`).join('');
     chipEl.dataset.filled = '1';
   }
@@ -8578,7 +8578,7 @@ function renderTreasury() {
         <th style="padding:4px 8px;text-align:right;font-family:var(--font-mono);font-size:0.48rem;color:var(--text-muted)">DÉCAIS.</th>
         <th style="padding:4px 8px;text-align:right;font-family:var(--font-mono);font-size:0.48rem;color:var(--text-muted)">SOLDE</th>
       </tr></thead><tbody>${body}</tbody></table>
-      <div style="font-family:var(--font-mono);font-size:0.5rem;color:var(--text-muted);margin-top:6px;line-height:1.6">⚠️ Montants <b>hypothétiques</b> du bilan (subventions et sponsors non confirmés) — à titre indicatif seulement. Seuls les encaissements que tu saisis ci-dessus comptent dans le Disponible.<br>🩸 Corridor critique projeté : solde minimum ${fmtFCFA(minRun)} en M10, avant l'arrivée de la subvention MCAT (35M) en M11.</div>`;
+      <div style="font-family:var(--font-mono);font-size:0.5rem;color:var(--text-muted);margin-top:6px;line-height:1.6">⚠️ Montants <b>hypothétiques</b> du bilan (subventions et sponsors non confirmés) — à titre indicatif seulement. Seuls les encaissements que tu saisis ci-dessus comptent dans le Disponible.<br>🩸 Corridor critique projeté : solde minimum ${fmtFCFA(minRun)} en M10, avant l'arrivée de la subvention institutionnelle (35M) en M11.</div>`;
   }
 }
 /* Tarif imprimeur ARTRON : 2 tirages (standard + collector) + frais CIF.
@@ -11741,7 +11741,7 @@ function a9RenderSponsors() {
   a9State.sponsors.forEach(s => {
     const div = document.createElement('div');
     div.className = `a9-sponsor-item sp-${s.status}`;
-    const typeLabel = { mtac:'🏛️ MTAC', prive:'🤝 Privé', particulier:'👤 Particulier', inkind:'📦 Nature' };
+    const typeLabel = { mtac:'🏛️ Institutionnel', prive:'🤝 Privé', particulier:'👤 Particulier', inkind:'📦 Nature' };
     const amtCls = `amt-${s.status}`;
     div.innerHTML = `<div class="a9-sp-info"><div class="a9-sp-name">${escapeHtml(s.name)}</div><div class="a9-sp-meta">${escapeHtml(typeLabel[s.type] || s.type)} · ${escapeHtml(String(s.status).toUpperCase())}${s.contra ? ' · ' + escapeHtml(String(s.contra).substring(0,40)) : ''}</div></div><div class="a9-sp-amount ${amtCls}">${s.amount > 0 ? Math.round(s.amount).toLocaleString('fr-FR') : 'Apport nature'}<div style="font-size:0.45rem;color:var(--text-muted)">FCFA</div></div>`;
     list.appendChild(div);
@@ -11766,17 +11766,17 @@ function a9RenderPipeline() {
 
 const A9_DOSSIER_TEMPLATES = {
   mtac: (amt, angle) => ({
-    title: 'Fonds MTAC',
+    title: 'Subvention institutionnelle',
     sections: [
       { head:"PRÉSENTATION DU PROJET", body:`La Mission Documentaire Sénégal V3 constitue le projet photographique le plus ambitieux jamais entrepris sur le territoire national. 38 sites répartis sur l'ensemble du territoire, 59 jours de terrain, 87 jours de mission totale, ~11 850 km parcourus — un inventaire exhaustif du patrimoine sénégalais destiné à une édition d'art de 224 pages tirée à 500 exemplaires numérotés.` },
       { head:"INDICATEURS D'IMPACT", body:"__KPIS__" },
-      { head:"DEMANDE DE FINANCEMENT", body:`Montant sollicité auprès du Fonds MTAC : ${Math.round(amt).toLocaleString('fr-FR')} FCFA.
+      { head:"DEMANDE DE FINANCEMENT", body:`Montant sollicité au titre de la subvention institutionnelle : ${Math.round(amt).toLocaleString('fr-FR')} FCFA.
 
 Affectation : ${angle === 'culture' ? 'Production éditoriale & rayonnement culturel national' : angle === 'heritage' ? 'Documentation patrimoniale & archivage numérique' : angle === 'jeunesse' ? 'Programme éducatif & distribution écoles' : 'Promotion du Sénégal à l\u2019international'}.
 
-Budget global du projet : 100 000 000 FCFA — dont ${Math.round(amt/1000000)}M FCFA sollicités auprès du MTAC (${Math.round(amt/MISSION.budget*100)}%).` },
-      { head:"CONTREPARTIES INSTITUTIONNELLES", body:`• Mention MTAC en couverture et 4e de couverture
-• 50 exemplaires numérotés dédicacés remis au Ministère
+Budget global du projet : 100 000 000 FCFA — dont ${Math.round(amt/1000000)}M FCFA sollicités en subvention institutionnelle (${Math.round(amt/MISSION.budget*100)}%).` },
+      { head:"CONTREPARTIES INSTITUTIONNELLES", body:`• Mention de l'institution en couverture et 4e de couverture
+• 50 exemplaires numérotés dédicacés remis à l'institution
 • Exposition itinérante dans les institutions culturelles partenaires
 • Droits de diffusion numérique pour les établissements scolaires` },
       { head:"CALENDRIER D'EXÉCUTION", body:`Phase terrain : 59 jours · Phase édition : 6 mois · Livraison finale : 2027
@@ -11828,7 +11828,7 @@ Contreparties : mention diplomatique, distribution ambassades, exposition bilat�
 };
 
 const A9_TARGET_LABELS = {
-  mtac:'Fonds Institutionnel MTAC (Ministère du Tourisme, de l\'Artisanat et de la Culture du Sénégal)',
+  mtac:'Subvention institutionnelle (patrimoine et culture, Sénégal)',
   entreprise:'Entreprise privée (mécénat / RSE)',
   diaspora:'Diaspora sénégalaise (financement participatif)',
   ong:'ONG / Fondation culturelle ou patrimoniale',
@@ -11893,7 +11893,7 @@ Règles :
 - Inclure exactement UNE section dont le "body" vaut littéralement "__KPIS__" (ce sera remplacé par un encart chiffré) — place-la en 2e position, head = "INDICATEURS D'IMPACT".
 - Une section doit détailler la demande de financement avec le montant et son pourcentage du budget global.
 - Une section doit lister des contreparties concrètes adaptées au destinataire (là, les puces "•" sont autorisées dans le body).
-- Adapte le ton : MTAC = institutionnel ; entreprise = ROI image de marque ; diaspora = émotion et fierté ; ONG = mémoire et patrimoine ; ambassade = coopération bilatérale.`,
+- Adapte le ton : subvention institutionnelle = ton institutionnel ; entreprise = ROI image de marque ; diaspora = émotion et fierté ; ONG = mémoire et patrimoine ; ambassade = coopération bilatérale.`,
       1600
     );
     if (!data.sections || !Array.isArray(data.sections)) throw new Error('Format inattendu');
@@ -11950,7 +11950,7 @@ function a9LaunchSourcing(btn) {
       if (s.status === 'signe') pending += s.amount;
     });
     const suggestions = [];
-    if (byType.mtac === 0) suggestions.push('🏛️ <strong>Fonds MTAC manquant</strong> — Contacter le Ministère de la Culture pour un financement institutionnel (15–20M FCFA)');
+    if (byType.mtac === 0) suggestions.push('🏛️ <strong>Subvention institutionnelle manquante</strong> — Préparer et déposer la demande (35M FCFA)');
     if (byType.prive === 0) suggestions.push('🤝 <strong>Aucun mécénat privé</strong> — Cibler Orange Sénégal, Total Energies ou Eiffage (5–10M FCFA chacun)');
     if (byType.particulier === 0) suggestions.push('🌍 <strong>Diaspora non sollicitée</strong> — Réseau France/USA/Afrique (2–5M FCFA cumulés)');
     if (byStatus.prospect >= 3) suggestions.push(`⚡ <strong>${byStatus.prospect} prospect${byStatus.prospect>1?'s':''} à relancer</strong> — Générer un dossier d'impact pour chaque cible`);
@@ -14888,7 +14888,7 @@ function a17RenderRisks() {
 }
 
 /* Simulation « et si ? » : impact chiffré d'un retard terrain et/ou d'un
-   retard de la subvention MCAT — chiffres du bilan financier. */
+   retard de la subvention institutionnelle — chiffres du bilan financier. */
 function a17Simulate() {
   const jours = Math.max(0, parseInt(document.getElementById('a17-sim-jours')?.value, 10) || 0);
   const mcatRetard = document.getElementById('a17-sim-mcat')?.checked;
@@ -14910,14 +14910,14 @@ function a17Simulate() {
     }
   }
   if (mcatRetard) {
-    lignes.push(['red', `🏛 MCAT (35 M) en retard : le corridor critique M10 (solde plancher ~4,3 M) se prolonge. L'impression ARTRON (25,5 M en M11) devient non finançable sans les 35 M.`]);
-    lignes.push(['amber', `🛟 Plans B du bilan : préfinancement bancaire sur cession de créance MCAT (CBAO / Ecobank) · report de l'impression au T1 2028 · accélération des précommandes B2B.`]);
+    lignes.push(['red', `🏛 Subvention institutionnelle (35 M) en retard : le corridor critique M10 (solde plancher ~4,3 M) se prolonge. L'impression ARTRON (25,5 M en M11) devient non finançable sans les 35 M.`]);
+    lignes.push(['amber', `🛟 Plans B du bilan : préfinancement bancaire sur cession de la créance de subvention (CBAO / Ecobank) · report de l'impression au T1 2028 · accélération des précommandes B2B.`]);
   }
   if (lignes.length === 0) lignes.push(['emerald', '✅ Aucun paramètre de simulation actif — situation nominale.']);
   const colorMap = { red: '255,82,82', amber: '255,171,64', gold: '214,165,58', emerald: '0,230,118' };
   out.innerHTML = lignes.map(([c, msg]) =>
     `<div style="padding:8px 10px;margin-bottom:6px;border-radius:var(--r-sm);background:rgba(${colorMap[c]},0.08);border:1px solid rgba(${colorMap[c]},0.3);font-family:var(--font-mono);font-size:0.56rem;line-height:1.6;color:rgb(${colorMap[c]})">${msg}</div>`).join('');
-  a17AddLog(`Simulation : retard ${jours}j${mcatRetard ? ' + MCAT retardée' : ''}`);
+  a17AddLog(`Simulation : retard ${jours}j${mcatRetard ? ' + subvention retardée' : ''}`);
 }
 function a17RenderLog() {
   const list = document.getElementById('a17-log-list'); if (!list) return;

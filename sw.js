@@ -7,11 +7,13 @@
  *  - Tuiles OSM : cache opportuniste plafonné (les zones visitées restent visibles hors-ligne)
  *  - /api/, Supabase, Make : réseau uniquement (jamais de cache — la file SupaSync gère l'offline)
  */
-const VERSION = 'mission-ctrl-v103';
+const VERSION = 'mission-ctrl-v104';
 const SHELL_CACHE = `shell-${VERSION}`;
 const RUNTIME_CACHE = `runtime-${VERSION}`;
-const TILE_CACHE = `tiles-${VERSION}`;
+// Nom fixe, sans la version : les cartes déjà téléchargées survivent aux mises à jour.
+const TILE_CACHE = 'tiles-mission-ctrl-v103';
 const TILE_MAX_ENTRIES = 2500; // couvre les packs hors-ligne des 6 zones + navigation
+const RACINE = new URL('./', self.location).pathname; // dossier de l'application
 
 const SHELL_ASSETS = [
   './',
@@ -86,8 +88,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigations (index.html) : network-first, fallback cache
+  // Navigations : network-first, fallback cache
   if (req.mode === 'navigate') {
+    // Seule l'application (racine ou index.html) est rangée sous './index.html'.
+    // Les autres pages du dossier (sponsors, présentation…) ont leur propre
+    // entrée : sinon la dernière page visitée remplaçait l'application hors-ligne.
+    const estApp = url.origin === self.location.origin &&
+      (url.pathname === RACINE || url.pathname === `${RACINE}index.html`);
     event.respondWith(
       fetch(req)
         .then((res) => {
@@ -100,11 +107,14 @@ self.addEventListener('fetch', (event) => {
           const ct = res.headers.get('content-type') || '';
           if (res.ok && !res.redirected && res.type === 'basic' && ct.includes('text/html')) {
             const copy = res.clone();
-            caches.open(SHELL_CACHE).then((c) => c.put('./index.html', copy));
+            caches.open(estApp ? SHELL_CACHE : RUNTIME_CACHE)
+              .then((c) => c.put(estApp ? './index.html' : req, copy));
           }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        // Hors-ligne : une autre page déjà vue revient telle quelle ; sinon l'application.
+        .catch(() => (estApp ? Promise.resolve(undefined) : caches.match(req))
+          .then((page) => page || caches.match('./index.html')))
     );
     return;
   }

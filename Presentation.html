@@ -880,7 +880,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9997;o
     <div class="slabel rv">08 · Pourquoi investir</div>
     <h2 class="stitle rv">Investir, c'est<br><em>choisir l'impact.</em></h2>
     <div class="inv-checks">
-      <div class="inv-check rv" style="transition-delay:.05s"><div class="inv-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div class="inv-text"><strong>Marge brute de 89,5 %</strong> sur l'édition standard au prix public</div></div>
+      <div class="inv-check rv" style="transition-delay:.05s"><div class="inv-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div class="inv-text"><strong>Trois façons d'avoir le livre</strong> : standard, collector avec livret « Making-of », version numérique</div></div>
       <div class="inv-check rv" style="transition-delay:.10s"><div class="inv-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div class="inv-text"><strong>Aligné sur la stratégie nationale</strong> de développement touristique du Sénégal — appui institutionnel recherché.</div></div>
       <div class="inv-check rv" style="transition-delay:.15s"><div class="inv-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div class="inv-text"><strong>Diffusion diplomatique</strong> : 82 ambassades à Dakar et 55 missions sénégalaises à l'étranger.</div></div>
       <div class="inv-check rv" style="transition-delay:.20s"><div class="inv-icon"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div class="inv-text"><strong>Visibilité premium pour les sponsors</strong> : 2 500 exemplaires physiques + diffusion numérique internationale.</div></div>
@@ -896,8 +896,8 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9997;o
         <circle class="roi-fill" id="roi-c" cx="110" cy="110" r="100"/>
       </svg>
       <div class="roi-center">
-        <div class="roi-pct"><span id="roi-num">0</span><sup>%</sup></div>
-        <div class="roi-label">Marge brute standard</div>
+        <div class="roi-pct"><span id="roi-num">38</span></div>
+        <div class="roi-label">Sites du patrimoine</div>
       </div>
     </div>
 
@@ -1016,7 +1016,7 @@ const bObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isInterse
 const mk=document.getElementById('market-bars');if(mk)bObs.observe(mk);
 
 /* ═══ ROI RING ═══ */
-const rObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const circ=document.getElementById('roi-c'),num=document.getElementById('roi-num');if(circ){const C2=2*Math.PI*100;circ.style.strokeDasharray=C2;circ.style.strokeDashoffset=C2*(1-89.5/100);}if(num){animCtr(num,89,'',2000);setTimeout(()=>num.textContent='89,5',2100);}rObs.unobserve(e.target);}});},{threshold:.4});
+const rObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const circ=document.getElementById('roi-c'),num=document.getElementById('roi-num');if(circ){const C2=2*Math.PI*100;circ.style.strokeDasharray=C2;circ.style.strokeDashoffset=0;}rObs.unobserve(e.target);}});},{threshold:.4});
 const inv=document.getElementById('invest');if(inv)rObs.observe(inv);
 
 /* ═══ ROADMAP PROGRESS ═══ */
